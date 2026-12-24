@@ -1,23 +1,15 @@
--- TIC_FastTruck / TIC_FastHummer / TIC_FastHummerMG: DCS's own truck and Humvee models on DCS's own chassis, with
--- stronger acceleration and a higher top speed (stock: M818 20.8 m/s, HMMWV 31.4 m/s, both 2.93 m/s2).
--- TIC_FastHummerMG has DCS's own M2 (GT_t.LN_t.machinegun_12_7_M2) on the roof (8 Nov 2026, the owner: smooth AND
--- firing, so pilots see the ARMA gunner's tracers; the stock armed Humvee was too slow to keep up and went choppy).
--- Laid out as the Humvee Pack mod defines its trucks and its M2 Humvee.
--- 14 Nov 2026 (West 13:14-13:17, the owner: "The player's vehicle disappeared on me"): a player drove an M1025 at ~90 km/h
--- (ARMA's Humvees ~100-110 km/h on a road, more downhill); its TIC_FastHummerMG copy, ordered its 35 m/s top, held only
--- 25-31 m/s: DCS's driver reaches ~85-90 % of an order, so 35 left 0-3 m/s to close a gap. Humvees 35 -> 45 m/s, the truck
--- 30 -> 38 m/s (ARMA's trucks ~90-100 km/h), all 8 -> 10 m/s2. A unit goes this fast only to catch up (the mission orders
--- at most twice its vehicle's speed + a little).
+-- TIC_FastTruck / TIC_FastHummer / TIC_FastHummerMG: DCS's own truck and Humvee models with a higher top speed.
+-- TIC_FastHummerMG carries DCS's own M2; every round is a tracer.
 local function vehicle(name, display, chassis, shape, shape_dstr, top, accel, category, attribute, armed)
   GT = {};
   GT_t.ws = 0;
   set_recursive_metatable(GT, GT_t.generic_wheel_vehicle);
   set_recursive_metatable(GT.chassis, GT_t.CH_t[chassis]);
-  GT.chassis.max_road_velocity = top;   -- m/s
-  GT.chassis.max_acceleration = accel;  -- m/s2 (the chassis; DCS's driver still eases ~8-10 s into a speed)
+  GT.chassis.max_road_velocity = top;
+  GT.chassis.max_acceleration = accel;
   GT.chassis.life = 3;
 
-  GT.visual.shape = shape;              -- DCS's own models (Bazar\World\Shapes)
+  GT.visual.shape = shape;
   GT.visual.shape_dstr = shape_dstr;
   GT.swing_on_run = false;
 
@@ -26,7 +18,7 @@ local function vehicle(name, display, chassis, shape, shape_dstr, top, accel, ca
   GT.sensor.height = 2.0;
 
   if armed then
-    -- one weapon station: the roof M2, turning all round, as DCS's own armed Humvee
+
     GT.WS = {};
     GT.WS.maxTargetDetectionRange = 2000;
     local ws = GT_t.inc_ws();
@@ -43,12 +35,10 @@ local function vehicle(name, display, chassis, shape, shape_dstr, top, accel, ca
       ln.PL[i].ammo_capacity = 1000;
       ln.PL[i].portionAmmoCapacity = 200;
       ln.PL[i].reload_time = 25;
-      -- every round a tracer (14 Nov, the owner: "no tracers in DCS from 50 cal in ARMA"): the stock belt mixes DCS's own
-      -- M2_12_7 and M2_12_7_T, about 1 tracer in 4.5 (9 of 41 hits by DCS M2s in our dcs.logs were M2_12_7_T), too few
-      -- for a pilot to see when the copy fires only what ARMA fired. Both are DCS's own shells: nothing new to load.
+
       ln.PL[i].shell_name = {"M2_12_7_T"};
     end
-    ln.BR[1].connector_name = "POINT_GUN";      -- the stock hmmwv_m1043 model's muzzle point
+    ln.BR[1].connector_name = "POINT_GUN";
   end
 
   GT.Name = name;

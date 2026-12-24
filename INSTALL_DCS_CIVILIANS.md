@@ -1,9 +1,12 @@
 # TIC_Civilians (DCS World)
 
-Unarmed civilian people for DCS World: men in a thobe, a keffiyeh or a shirt, a woman, an old man and a child, on DCS's
+Civilian people for DCS World: men in a thobe, a keffiyeh or a shirt, a woman, an old man and a child, on DCS's
 own human chassis and infantry animations (they walk, run, fall). Nothing runs by itself: they appear only when a
 mission or a server places them (unit types `TIC_Civ_Man_01`, `TIC_Civ_Man_Keffiyeh_01`, `TIC_Civ_Man_Shirt_01`,
-`TIC_Civ_Woman_01`, `TIC_Civ_Elder_01`, `TIC_Civ_Child_01`, ...). 2026-11-20.
+`TIC_Civ_Woman_01`, `TIC_Civ_Elder_01`, `TIC_Civ_Child_01`, ...). 2026-12-24.
+
+The grown men and the woman also come armed (`<type>_Armed`, `_Armed_M4`, `_Armed_MG`, `_Armed_AT`, `_Armed_AA`): they
+fire DCS's own weapons, but the weapon is not drawn in their hands yet.
 
 ## Install (every player who should see them, and the server)
 
